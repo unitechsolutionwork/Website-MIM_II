@@ -1,0 +1,1834 @@
+/* --- Reset Básico e Variáveis de Cor --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-red: #D93848;
+    --primary-blue: #1D4ED8;
+    --primary-green: #16A34A;
+    --dark-bg: #1E202B;
+    --light-bg: #F9FAFB;
+    --white: #ffffff;
+    --text-dark: #111827;
+    --text-light: #6B7280;
+    --border-color: #E5E7EB;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* --- Componentes Reutilizáveis (Botões, etc.) --- */
+.btn {
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.btn-green { background-color: var(--primary-green); color: var(--white); }
+.btn-green:hover { background-color: #15803d; }
+.btn-red { background-color: var(--primary-red); color: var(--white); }
+.btn-red:hover { background-color: #b92e3c; }
+.btn-blue { background-color: var(--primary-blue); color: var(--white); }
+.btn-blue:hover { background-color: #1e40af; }
+.btn-outline { background-color: transparent; border: 2px solid var(--primary-red); color: var(--primary-red); }
+.btn-outline:hover { background-color: var(--primary-red); color: var(--white); }
+.btn-large { padding: 1rem 2rem; font-size: 1rem; }
+.btn-full { width: 100%; }
+
+/* --- Cabeçalho e Navegação --- */
+.header {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 1rem 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-red);
+    text-decoration: none;
+    flex-shrink: 0;
+    z-index: 1101;
+    transition: font-size 0.3s ease;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.nav-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-red);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-red);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-shrink: 0;
+}
+
+.lang-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.lang-selector a {
+    text-decoration: none;
+    color: var(--text-light);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.lang-selector a.active {
+    background-color: var(--primary-red);
+    color: var(--white);
+}
+
+.lang-selector a:not(.active):hover {
+    color: var(--primary-red);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    z-index: 1101;
+}
+
+/* --- Rodapé --- */
+.footer {
+    background-color: var(--dark-bg);
+    color: var(--white);
+    padding: 5rem 0 2rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.footer-section h3.logo-footer {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-red);
+    margin-bottom: 1rem;
+}
+
+.footer-section p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.social-links { display: flex; gap: 1rem; }
+.social-links a { color: var(--text-light); font-size: 1.25rem; transition: color 0.3s ease; }
+.social-links a:hover { color: var(--primary-red); }
+.footer-section h3 { font-size: 1.25rem; margin-bottom: 1.5rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-links a { color: var(--text-light); text-decoration: none; transition: color 0.3s ease; }
+.footer-links a:hover { color: var(--primary-red); }
+.contact-info p { margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; color: var(--text-light); }
+.footer-bottom { border-top: 1px solid #374151; padding-top: 2rem; text-align: center; color: var(--text-light); }
+
+/* --- Secções Gerais e Animações --- */
+.section { padding: 6rem 0; }
+.section-light { background-color: var(--light-bg); }
+.section-title { text-align: center; margin-bottom: 4rem; }
+.section-title h2 { font-size: 2.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem; }
+.section-title p { font-size: 1.125rem; color: var(--text-light); max-width: 600px; margin: 0 auto; }
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Page Header (para páginas internas) --- */
+.page-header {
+    background-color: var(--light-bg);
+    padding: 3rem 0;
+    text-align: center;
+}
+.page-header .breadcrumb {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+.page-header .breadcrumb a {
+    color: var(--primary-red);
+    text-decoration: none;
+}
+.page-header .breadcrumb span {
+    color: var(--text-light);
+}
+.page-header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+}
+.page-header p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- Estilos da Página Inicial (index.html) --- */
+.hero {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://artofsafari.travel/wp-content/uploads/2017/09/BANNER_Stock_Mozambique_Quirimbas_JustinFox.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 8rem 0;
+    color: var(--white);
+}
+.hero-content { max-width: 600px; }
+.hero h1 { font-size: 3.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+.hero h1 .highlight { color: var(--primary-red); }
+.hero p { font-size: 1.125rem; margin-bottom: 2.5rem; max-width: 500px; }
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-hero-primary { background-color: var(--primary-red); color: var(--white); }
+.btn-hero-secondary { background-color: transparent; color: var(--white); border: 2px solid var(--white); }
+
+#acesso-rapido .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.access-card { background-color: var(--white); padding: 2rem; border: 1px solid var(--border-color); border-radius: 12px; transition: all 0.3s ease; }
+.access-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); border-color: var(--primary-red); }
+.access-card .icon { font-size: 2rem; margin-bottom: 1rem; }
+.access-card .icon-red { color: var(--primary-red); }
+.access-card .icon-green { color: var(--primary-green); }
+.access-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.access-card p { color: var(--text-light); margin-bottom: 1.5rem; }
+.access-card a { color: var(--primary-red); text-decoration: none; font-weight: 600; }
+
+#vantagens .vantagens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; }
+.vantagem-item .icon { font-size: 3rem; color: var(--primary-red); margin-bottom: 1.5rem; }
+.vantagem-item h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.vantagem-item p { color: var(--text-light); }
+
+#empresas-destaque .grid, #empresas .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.company-card { background-color: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); transition: all 0.3s ease; }
+.company-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+.company-card img { width: 100%; height: 220px; object-fit: cover; }
+.company-card .content { padding: 1.5rem; }
+.company-card .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+.company-card h3 { font-size: 1.25rem; }
+.company-card .tag { font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 20px; color: var(--white); }
+.tag.green { background-color: var(--primary-green); }
+.tag.red { background-color: var(--primary-red); }
+.tag.blue { background-color: var(--primary-blue); }
+.company-card .description { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1rem; }
+.company-card .location { color: var(--text-light); font-size: 0.9rem; }
+.company-card .location i { margin-right: 0.5rem; }
+.view-all-btn { text-align: center; margin-top: 4rem; }
+
+#testemunhos .testimonial-card { max-width: 800px; margin: 0 auto; text-align: center; }
+#testemunhos .testimonial-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid var(--white); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+#testemunhos .testimonial-card .quote-icon { font-size: 2.5rem; color: var(--primary-red); opacity: 0.5; margin-bottom: 1rem; }
+#testemunhos .testimonial-text { font-size: 1.25rem; font-style: italic; color: var(--text-dark); line-height: 1.8; margin-bottom: 2rem; }
+#testemunhos .testimonial-author { font-weight: 600; font-size: 1rem; }
+#testemunhos .testimonial-author span { display: block; font-weight: 400; color: var(--text-light); font-size: 0.9rem; }
+
+#cta .cta-container { display: grid; grid-template-columns: 1fr 1fr; background-color: var(--primary-red); color: var(--white); align-items: center; border-radius: 12px; overflow: hidden; }
+.cta-content { padding: 4rem; }
+.cta-content h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+.cta-content p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem; }
+.cta-content ul { list-style: none; margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.cta-content ul li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; margin-right: 0.75rem; }
+.cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-cta-primary { background-color: var(--white); color: var(--primary-red); }
+.btn-cta-secondary { background-color: transparent; color: var(--white); border: 2px solid var(--white); }
+.cta-image img { width: 100%; height: 100%; object-fit: cover; }
+
+#newsletter .newsletter-box { max-width: 600px; margin: 0 auto; text-align: center; }
+#newsletter .newsletter-box h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+#newsletter .newsletter-box p { color: var(--text-light); margin-bottom: 2.5rem; }
+#newsletter .newsletter-form { display: flex; gap: 0.5rem; background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+#newsletter .newsletter-form input { flex-grow: 1; border: none; outline: none; padding: 0 1rem; font-size: 1rem; background: transparent; }
+#newsletter .newsletter-box small { display: block; margin-top: 1rem; color: var(--text-light); font-size: 0.875rem; }
+
+/* --- Estilos da Página Sobre (sobre.html) --- */
+.about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.about-text h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.2; }
+.about-text .intro { font-size: 1rem; color: var(--text-light); margin-bottom: 2.5rem; }
+.features-list { list-style: none; display: flex; flex-direction: column; gap: 2rem; }
+.feature-item { display: flex; align-items: flex-start; gap: 1.5rem; }
+.feature-icon i { font-size: 2rem; color: var(--primary-red); margin-top: 5px; }
+.feature-text h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+.feature-text p { color: var(--text-light); font-size: 0.95rem; }
+.about-image img { width: 100%; border-radius: 12px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+.stat-item .stat-number { font-size: 3rem; font-weight: 700; color: var(--primary-red); }
+.stat-item .stat-label { color: var(--text-light); }
+
+.process-timeline { /* Adicione estilos para a timeline aqui se necessário */ }
+
+.partners-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; align-items: center; }
+.partner-logo img { max-width: 100%; filter: grayscale(100%); opacity: 0.6; transition: all 0.3s; }
+.partner-logo img:hover { filter: grayscale(0%); opacity: 1; }
+
+.cta-simple { text-align: center; background: var(--white); padding: 4rem; border-radius: 12px; }
+.cta-simple h2 { font-size: 2.2rem; }
+.cta-simple p { margin: 1rem auto 2rem; }
+
+/* --- Estilos da Página de Selos (selos.html) --- */
+#selos .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: stretch; }
+.seal-card { background-color: var(--white); padding: 2.5rem 2rem; border: 1px solid var(--border-color); border-radius: 12px; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; }
+.seal-card.recommended { border-color: var(--primary-red); border-width: 2px; position: relative; transform: scale(1.05); }
+.recommended-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--primary-red); color: white; padding: 0.25rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600; }
+.seal-card .icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+.seal-card .icon-green { color: var(--primary-green); }
+.seal-card .icon-red { color: var(--primary-red); }
+.seal-card .icon-blue { color: var(--primary-blue); }
+.seal-card h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; }
+.seal-card .description { color: var(--text-light); margin-bottom: 1rem; flex-grow: 1; }
+.seal-card .price { margin-bottom: 2rem; }
+.seal-card .price .amount { font-size: 2.5rem; font-weight: 700; }
+.seal-card .price .period { color: var(--text-light); }
+.seal-card ul { list-style: none; text-align: left; margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-light); }
+.seal-card ul li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--primary-green); margin-right: 0.75rem; }
+.seal-card .btn-full { margin-top: auto; }
+
+.comparison-table { width: 100%; border-collapse: collapse; text-align: center; }
+.comparison-table th, .comparison-table td { padding: 1.5rem 1rem; border: 1px solid var(--border-color); }
+.comparison-table th { background-color: var(--light-bg); }
+.comparison-table td:first-child { text-align: left; font-weight: 600; }
+.text-green { color: var(--primary-green); font-size: 1.5rem; }
+.text-red { color: var(--text-light); font-size: 1.5rem; }
+
+#faq .faq-container { max-width: 800px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--border-color); }
+.faq-question { width: 100%; background: none; border: none; text-align: left; padding: 1.5rem 0; font-size: 1.1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.faq-question i { transition: transform 0.3s ease; }
+.faq-item.active .faq-question i { transform: rotate(180deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; }
+.faq-answer p { padding: 0 0 1.5rem; color: var(--text-light); }
+
+/* --- Estilos da Página de Empresas (empresas.html) --- */
+.search-filter-bar { display: flex; gap: 1rem; flex-wrap: wrap; background: var(--white); padding: 1rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.search-box { flex-grow: 1; display: flex; }
+.search-box input { width: 100%; border: 1px solid var(--border-color); border-right: none; padding: 0.75rem; border-radius: 8px 0 0 8px; outline: none; }
+.search-box .search-btn { border: 1px solid var(--border-color); background: var(--light-bg); padding: 0 1rem; border-radius: 0 8px 8px 0; cursor: pointer; }
+.filter-controls { display: flex; gap: 1rem; }
+.filter-controls select { padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; }
+.view-controls { display: flex; align-items: center; }
+.view-btn { background: none; border: 1px solid var(--border-color); padding: 0.75rem; cursor: pointer; }
+.view-btn.active { background: var(--primary-red); color: var(--white); }
+.view-btn:first-child { border-radius: 8px 0 0 8px; }
+.view-btn:last-child { border-radius: 0 8px 8px 0; }
+.pagination-wrapper { text-align: center; margin-top: 3rem; }
+
+/* Adicione mais estilos para a página de empresas conforme necessário */
+
+/* --- Estilos da Página de Registo (registo.html) --- */
+.registo-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+.form-candidatura h3, .info-funcionamento h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+.form-candidatura p { color: var(--text-light); margin-bottom: 2rem; font-size: 0.9rem; }
+.form-section h4 { font-size: 1.2rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--primary-red); padding-bottom: 0.5rem; }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.info-funcionamento { padding: 2rem; background: var(--light-bg); border-radius: 12px; }
+.info-funcionamento ol { list-style-position: inside; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+.info-card { margin-top: 2rem; }
+
+/* --- Estilos da Página de Área Restrita (area-restrita.html) --- */
+body.login-page {
+    background-color: var(--light-bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.header-simple { background: var(--white); padding: 1.5rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.header-simple-content { display: flex; justify-content: space-between; align-items: center; }
+.header-simple .back-home { text-decoration: none; color: var(--text-light); font-weight: 500; }
+.login-main { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 0; }
+.login-container { display: grid; grid-template-columns: 1.2fr 1fr; max-width: 1000px; width: 100%; background: var(--white); border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); overflow: hidden; }
+.login-card { padding: 3rem; }
+.login-card.hidden { display: none; }
+.login-header { text-align: center; margin-bottom: 2rem; }
+.login-logo { font-size: 2.5rem; color: var(--primary-red); margin-bottom: 1rem; }
+.login-header h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.login-header p { color: var(--text-light); }
+.login-form .input-group { position: relative; }
+.login-form .input-group i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+.login-form .input-group input { padding-left: 40px; }
+.password-toggle { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-light); }
+.form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.checkbox-label { display: flex; align-items: center; cursor: pointer; }
+.forgot-password { color: var(--primary-red); text-decoration: none; }
+.login-divider { text-align: center; margin: 1.5rem 0; color: var(--text-light); }
+.login-footer { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; }
+.login-info { background: linear-gradient(135deg, #d93848, #b92e3c); color: var(--white); padding: 3rem; }
+.login-info h3 { font-size: 1.5rem; margin-bottom: 2rem; }
+.info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+.info-item i { font-size: 1.2rem; margin-top: 5px; opacity: 0.8; }
+.info-item h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+.info-item p { font-size: 0.9rem; opacity: 0.8; line-height: 1.5; }
+
+/* --- Design Responsivo --- */
+@media (max-width: 1024px) {
+    #acesso-rapido .grid, #empresas .grid, #noticias-grid { grid-template-columns: repeat(2, 1fr); }
+    #selos .grid { grid-template-columns: 1fr; gap: 4rem; }
+    .seal-card.recommended { transform: scale(1); }
+    #vantagens .vantagens-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 992px) {
+    .menu-toggle { display: block; order: 3; }
+    .nav-links {
+        display: flex; flex-direction: column; position: fixed;
+        top: 0; right: -100%; width: 70%; max-width: 320px;
+        height: 100vh; background: var(--white); padding-top: 6rem;
+        align-items: center; gap: 2rem; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: right 0.4s ease-in-out; z-index: 1050;
+    }
+    .nav-links.active { right: 0; }
+    .nav-actions { margin-left: auto; order: 2; }
+    .about-content, .cta-container, .contact-container, .registo-container, .login-container { grid-template-columns: 1fr; }
+    .login-info { display: none; } /* Ocultar sidebar no login em telas menores */
+    .footer-content { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .section { padding: 4rem 0; }
+    .section-title h2 { font-size: 2.2rem; }
+    .hero h1, .page-header h1 { font-size: 2.2rem; }
+    #acesso-rapido .grid, #empresas .grid, #noticias-grid, .footer-content { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+}
+
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE NOTÍCIAS --- */
+
+/* Notícia em Destaque */
+.featured-news {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide em duas colunas: imagem e conteúdo */
+    gap: 2rem;
+    align-items: center;
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+}
+
+.featured-image {
+    max-height: 400px; /* <<-- AQUI ESTÁ A MUDANÇA PRINCIPAL */
+    overflow: hidden;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+}
+
+.featured-content {
+    padding: 2rem;
+}
+
+.featured-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.featured-excerpt {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+/* Garante que as imagens menores na grelha mantenham o tamanho */
+.noticias-grid .noticia-card img {
+    width: 100%;
+    height: 200px; /* Altura padrão para os cards */
+    object-fit: cover;
+}
+
+/* Responsividade para a notícia em destaque */
+@media (max-width: 992px) {
+    .featured-news {
+        grid-template-columns: 1fr; /* Em telas menores, a imagem fica em cima do texto */
+    }
+}
+
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE EVENTOS --- */
+
+/* Evento em Destaque */
+#evento-destaque .featured-event {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; /* Coluna da imagem ligeiramente menor */
+    gap: 2.5rem;
+    align-items: center;
+    background-color: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+#evento-destaque .event-banner {
+    height: 100%;
+    min-height: 450px; /* Garante uma altura mínima */
+    position: relative;
+}
+
+#evento-destaque .event-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Essencial para não distorcer a imagem */
+}
+
+#evento-destaque .event-info {
+    padding: 2rem;
+}
+
+#evento-destaque .event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+#evento-destaque .event-header h2 {
+    font-size: 2rem;
+    line-height: 1.3;
+}
+
+#evento-destaque .event-description {
+    margin-bottom: 2rem;
+    color: var(--text-light);
+}
+
+#evento-destaque .event-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+#evento-destaque .detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#evento-destaque .detail-item i {
+    font-size: 1.2rem;
+    color: var(--primary-red);
+}
+
+#evento-destaque .detail-item strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+#evento-destaque .detail-item span {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* Responsividade para o evento em destaque */
+@media (max-width: 992px) {
+    #evento-destaque .featured-event {
+        grid-template-columns: 1fr; /* Volta a ser uma única coluna */
+    }
+
+    #evento-destaque .event-banner {
+        max-height: 300px; /* Limita a altura em telas menores */
+        min-height: auto;
+    }
+}
+
+/* --- ESTILOS ADICIONAIS PARA A SECÇÃO DE EVENTOS REALIZADOS --- */
+
+/* Grelha para os eventos passados */
+.past-events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Cria duas colunas */
+    gap: 2rem;
+}
+
+/* Estilo do cartão individual do evento passado */
+.past-event-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.past-event-card img {
+    width: 100%;
+    height: 220px; /* <<-- AQUI ESTÁ A CORREÇÃO */
+    object-fit: cover; /* Garante que a imagem não distorce */
+}
+
+.past-event-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz o conteúdo ocupar o espaço restante */
+}
+
+.past-event-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.past-event-content .event-date {
+    font-size: 0.9rem;
+    color: var(--primary-red);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.past-event-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    flex-grow: 1; /* Empurra as estatísticas e o botão para baixo */
+    margin-bottom: 1rem;
+}
+
+.event-stats {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.event-stats span i {
+    margin-right: 0.5rem;
+    color: var(--primary-green);
+}
+
+/* Responsividade para a grelha de eventos passados */
+@media (max-width: 768px) {
+    .past-events-grid {
+        grid-template-columns: 1fr; /* Em telas menores, volta a ser uma única coluna */
+    }
+}
+/* --- ESTILOS ADICIONAIS PARA A BARRA LATERAL DE EVENTOS --- */
+
+.filters-sidebar .filters-card,
+.filters-sidebar .quick-events,
+.filters-sidebar .event-calendar {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem; /* Adiciona espaço entre os cards da sidebar */
+}
+
+.filters-sidebar h4 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Filtros Avançados */
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.filter-group label {
+    display: flex; /* Alinha o checkbox com o texto */
+    align-items: center;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.filter-group input[type="checkbox"] {
+    margin-right: 0.75rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-red); /* Muda a cor do checkbox */
+}
+
+/* Próximos Eventos */
+.quick-event-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.quick-event-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.quick-event-item:first-of-type {
+    padding-top: 0;
+}
+
+
+.quick-date {
+    background-color: var(--light-bg);
+    color: var(--primary-red);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 8px;
+    line-height: 1.2;
+    min-width: 60px;
+}
+
+.quick-info h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+}
+
+.quick-info span {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* Calendário */
+.calendar-widget {
+    width: 100%;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.calendar-header .calendar-month {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.calendar-header .calendar-nav {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.calendar-header .calendar-nav:hover {
+    background-color: var(--primary-red);
+    color: var(--white);
+    border-color: var(--primary-red);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* Cria 7 colunas */
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.calendar-day {
+    padding: 0.5rem;
+    border-radius: 50%;
+}
+
+.calendar-day.event-day {
+    background-color: var(--primary-red);
+    color: var(--white);
+    font-weight: 600;
+    cursor: pointer;
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE CONTACTO --- */
+
+/* Secção de Perguntas Frequentes (Topo da Página) */
+#faq-contacto .faq-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+#faq-contacto .faq-contact-item {
+    background-color: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+#faq-contacto .faq-contact-item h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+#faq-contacto .faq-contact-item h4 i {
+    color: var(--primary-red);
+}
+
+#faq-contacto .faq-contact-item p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+
+/* Secção de Departamentos */
+#departamentos .departments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.department-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.department-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.department-card .dept-icon {
+    font-size: 2.5rem;
+    color: var(--primary-red);
+    margin-bottom: 1rem;
+}
+
+.department-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.department-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.department-card .dept-contact {
+    margin-bottom: 1rem;
+}
+
+.department-card .dept-contact p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.department-card .dept-hours {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* Secção de Escritórios Regionais */
+#escritorios-regionais .regional-offices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.office-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.office-card .office-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: var(--light-bg);
+}
+
+.office-card .office-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.office-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    color: var(--white);
+    background-color: var(--primary-blue);
+}
+
+.office-badge.main {
+    background-color: var(--primary-red);
+}
+
+.office-card .office-info {
+    padding: 1.5rem;
+}
+
+.office-card .office-info p {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-light);
+}
+
+.office-card .office-info p i {
+    color: var(--primary-red);
+}
+
+.office-card .office-coverage {
+    background-color: var(--light-bg);
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* Secção do Mapa */
+.map-placeholder {
+    background-color: var(--light-bg);
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 4rem;
+    text-align: center;
+}
+
+.map-placeholder i {
+    font-size: 3rem;
+    color: var(--primary-red);
+    margin-bottom: 1rem;
+}
+
+.map-placeholder h3 {
+    margin-bottom: 0.5rem;
+}
+.map-placeholder p {
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+}
+
+/* Melhorias no formulário de contacto principal */
+.contact-form-wrapper h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+.contact-form-wrapper > p {
+    margin-bottom: 2rem;
+    color: var(--text-light);
+}
+.checkbox-label .checkmark { /* Estilo básico para o checkmark se precisar customizar */
+    margin-right: 0.5rem;
+}
+.checkbox-label a {
+    color: var(--primary-red);
+    text-decoration: none;
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE SELOS (CRITÉRIOS) --- */
+
+/* Grelha para os critérios */
+#criterios .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Cria 3 colunas */
+    gap: 2rem;
+    text-align: left;
+}
+
+/* Estilo do cartão individual de critério */
+.criteria-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.criteria-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.criteria-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+/* Cores dos ícones */
+.criteria-card .icon-green { color: var(--primary-green); }
+.criteria-card .icon-red { color: var(--primary-red); }
+.criteria-card .icon-blue { color: var(--primary-blue); }
+
+
+.criteria-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.criteria-card ul {
+    list-style: none; /* Remove os pontos pretos padrão */
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Adiciona espaço entre os itens da lista */
+}
+
+.criteria-card ul li {
+    display: flex;
+    align-items: flex-start;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* Adiciona um ícone de "check" customizado antes de cada item da lista */
+.criteria-card ul li::before {
+    content: '\f00c'; /* Código do ícone de check do Font Awesome */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--primary-green);
+    margin-right: 0.75rem;
+    margin-top: 4px; /* Ajuste fino de alinhamento vertical */
+}
+
+/* Responsividade para a grelha de critérios */
+@media (max-width: 992px) {
+    #criterios .criteria-grid {
+        grid-template-columns: 1fr; /* Em telas menores, volta a ser uma única coluna */
+    }
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE SELOS (PROCESSO) --- */
+
+/* Container principal da linha do tempo */
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    gap: 1rem; /* Espaço entre os passos em telas menores */
+}
+
+/* Linha de conexão entre os passos */
+.process-steps::before {
+    content: '';
+    position: absolute;
+    top: 35px; /* Alinha verticalmente com o centro dos círculos */
+    left: 5%;
+    right: 5%;
+    height: 4px;
+    background-color: var(--border-color);
+    z-index: 1;
+}
+
+/* Estilo para cada passo individual */
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 23%; /* Divide o espaço entre os 4 passos */
+    position: relative;
+    z-index: 2;
+}
+
+/* Círculo com o número do passo */
+.step .step-number {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: var(--white);
+    border: 4px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Conteúdo do passo (título, texto, duração) */
+.step .step-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.step .step-content p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.step .step-content .step-duration {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-red);
+    background-color: #fde8e9;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+}
+
+/* Efeito ao passar o rato por cima de um passo */
+.step:hover .step-number {
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+    transform: scale(1.1);
+}
+
+
+/* Responsividade para o processo */
+@media (max-width: 992px) {
+    .process-steps {
+        flex-direction: column; /* Empilha os passos verticalmente */
+        align-items: flex-start; /* Alinha à esquerda */
+        gap: 2rem;
+    }
+
+    /* Transforma a linha horizontal numa linha vertical */
+    .process-steps::before {
+        left: 35px; /* Alinha a linha com os círculos */
+        top: 5%;
+        bottom: 5%;
+        width: 4px;
+        height: auto;
+    }
+
+    .step {
+        flex-direction: row; /* Alinha o círculo e o texto lado a lado */
+        text-align: left;
+        align-items: flex-start;
+        width: 100%;
+        gap: 1.5rem;
+    }
+
+    .step .step-number {
+        margin-bottom: 0;
+        flex-shrink: 0; /* Impede o círculo de encolher */
+    }
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE SELOS (BENEFÍCIOS) --- */
+
+.benefits-tabs {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Navegação das abas */
+.tab-navigation {
+    display: flex;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    margin-bottom: -2px; /* Alinha a borda inferior com a linha do container */
+}
+
+.tab-btn:hover {
+    color: var(--text-dark);
+}
+
+.tab-btn.active {
+    color: var(--primary-red);
+    font-weight: 600;
+    border-bottom-color: var(--primary-red);
+}
+
+/* Conteúdo das abas */
+.tab-pane {
+    display: none; /* Esconde todas as abas por padrão */
+    animation: fadeIn 0.5s;
+}
+
+.tab-pane.active {
+    display: block; /* Mostra apenas a aba ativa */
+}
+
+.benefits-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.benefit-item {
+    text-align: center;
+}
+
+.benefit-item i {
+    font-size: 2.5rem;
+    color: var(--primary-red);
+    margin-bottom: 1rem;
+}
+
+.benefit-item h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.benefit-item p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* Animação de fade in para o conteúdo */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade para a secção de benefícios */
+@media (max-width: 768px) {
+    .benefits-list {
+        grid-template-columns: 1fr; /* Uma coluna em telas menores */
+    }
+    .tab-navigation {
+        justify-content: center;
+    }
+    .tab-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA SOBRE (VISÃO E VALORES) --- */
+
+/* Grelha para os cards de visão, valores e objetivos */
+#visao-valores .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Cria 3 colunas */
+    gap: 2rem;
+    align-items: stretch; /* Garante que os cards tenham a mesma altura */
+}
+
+/* Estilo do cartão individual */
+.value-card {
+    background-color: var(--white);
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.value-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Cores dos ícones */
+.value-card .icon-red { color: var(--primary-red); }
+.value-card .icon-green { color: var(--primary-green); }
+.value-card .icon-blue { color: var(--primary-blue); }
+
+.value-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.value-card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Estilização específica para as listas de Valores e Objetivos */
+.value-card ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.value-card ul li {
+    display: flex;
+    align-items: flex-start;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.value-card ul li::before {
+    content: '\f058'; /* Ícone de círculo com check do Font Awesome */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--primary-green);
+    margin-right: 0.75rem;
+    margin-top: 4px;
+}
+
+/* Responsividade para a grelha de valores */
+@media (max-width: 992px) {
+    #visao-valores .values-grid {
+        grid-template-columns: 1fr; /* Em telas menores, volta a ser uma única coluna */
+    }
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA SOBRE (PROCESSO) --- */
+
+/* Container da Linha do Tempo Vertical */
+#como-funciona .process-timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 4rem; /* Espaço para a linha e ícones */
+}
+
+/* A linha vertical que conecta os passos */
+#como-funciona .process-timeline::before {
+    content: '';
+    position: absolute;
+    left: 35px; /* Posição horizontal da linha */
+    top: 15px;
+    bottom: 15px;
+    width: 4px;
+    background-color: var(--border-color);
+    border-radius: 2px;
+}
+
+/* Cada item/passo na linha do tempo */
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+}
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* O ícone circular com o número */
+.timeline-icon {
+    position: absolute;
+    left: -4rem; /* Move o ícone para o espaço que criámos */
+    top: 0;
+    z-index: 10;
+}
+
+.timeline-icon .icon-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--primary-red);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    border: 4px solid var(--white);
+    box-shadow: 0 0 0 4px var(--primary-red);
+}
+
+/* O conteúdo de texto de cada passo */
+.timeline-content {
+    padding-top: 1.2rem;
+}
+
+.timeline-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content p {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+/* Responsividade para a linha do tempo */
+@media (max-width: 768px) {
+    #como-funciona .process-timeline {
+        padding-left: 3rem; /* Menos espaço em telas menores */
+    }
+    .timeline-icon {
+        left: -3.5rem;
+    }
+    .timeline-icon .icon-circle {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    #como-funciona .process-timeline::before {
+        left: 30px; /* Ajusta a posição da linha */
+    }
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE EMPRESAS (ESTATÍSTICAS) --- */
+
+/* Grelha para os cartões de estatísticas */
+#estatisticas .stats-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas */
+    gap: 2rem;
+}
+
+/* Estilo do cartão de estatística individual */
+.stats-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.stats-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* Estilos para o Gráfico de Barras (Por Província) */
+.stat-bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.stat-bar {
+    display: grid;
+    grid-template-columns: 80px 1fr 40px; /* Label | Barra | Valor */
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-bar .bar-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-align: right;
+}
+
+.stat-bar .bar-container {
+    background-color: var(--light-bg);
+    border-radius: 5px;
+    height: 20px;
+    overflow: hidden;
+}
+
+.stat-bar .bar-fill {
+    height: 100%;
+    background-color: var(--primary-red);
+    border-radius: 5px;
+}
+
+.stat-bar .bar-value {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Estilos para a Legenda do Gráfico Circular (Por Sector) */
+.stat-pie-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.pie-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.pie-item .pie-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    margin-right: 0.75rem;
+    flex-shrink: 0; /* Impede o quadrado de encolher */
+}
+
+/* Responsividade para as estatísticas */
+@media (max-width: 992px) {
+    #estatisticas .stats-dashboard {
+        grid-template-columns: 1fr; /* Uma coluna em telas menores */
+    }
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE REGISTO (BARRA DE PROGRESSO) --- */
+
+/* Container da barra de progresso */
+#progress-section .progress-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    max-width: 900px;
+    margin: 2rem auto; /* Adiciona espaço vertical */
+    text-align: center;
+}
+
+/* Linha de conexão cinzenta (fundo) */
+.progress-steps::before {
+    content: '';
+    position: absolute;
+    top: 25px; /* Alinha ao centro dos círculos */
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    background-color: var(--border-color);
+    z-index: 1;
+}
+
+/* Cada passo na barra */
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 20%; /* Espaçamento entre os passos */
+    position: relative;
+    z-index: 2;
+}
+
+/* Círculo do passo */
+.step .step-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--white);
+    border: 3px solid var(--border-color);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    margin-bottom: 0.75rem;
+}
+
+/* Texto do passo */
+.step span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+/* Estilo para o passo ATIVO */
+.step.active .step-circle {
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+}
+
+.step.active span {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* Responsividade para a barra de progresso */
+@media (max-width: 768px) {
+    #progress-section .progress-steps {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .progress-steps::before {
+        display: none; /* Esconde a linha em telas pequenas */
+    }
+
+    .step {
+        width: 45%;
+    }
+}
+
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE REGISTO (BENEFÍCIOS) --- */
+
+/* Grelha para os benefícios */
+#beneficios-registo .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Cria 3 colunas */
+    gap: 2rem;
+}
+
+/* Estilo do cartão individual de benefício */
+.benefit-card {
+    background-color: var(--white);
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.benefit-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Cores dos ícones */
+.benefit-card .icon-green { color: var(--primary-green); }
+.benefit-card .icon-red { color: var(--primary-red); }
+.benefit-card .icon-blue { color: var(--primary-blue); }
+
+.benefit-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.benefit-card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Responsividade para a grelha de benefícios */
+@media (max-width: 992px) {
+    #beneficios-registo .benefits-grid {
+        grid-template-columns: 1fr; /* Em telas menores, volta a ser uma única coluna */
+    }
+}
+/* --- ESTILOS ADICIONAIS PARA A PÁGINA DE NOTÍCIAS (ARQUIVO) --- */
+
+/* Grelha para os cartões de arquivo */
+#arquivo .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Cria 4 colunas */
+    gap: 2rem;
+}
+
+/* Estilo do cartão de arquivo individual */
+.archive-card {
+    background-color: var(--white);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.archive-card:hover {
+    border-color: var(--primary-red);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.archive-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.archive-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.archive-card .archive-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--primary-red);
+    font-weight: 600;
+    background-color: var(--light-bg);
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.archive-card .archive-link:hover {
+    background-color: var(--primary-red);
+    color: var(--white);
+}
+
+/* Responsividade para o arquivo */
+@media (max-width: 1024px) {
+    #arquivo .archive-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    #arquivo .archive-grid {
+        grid-template-columns: 1fr; /* 1 coluna em telemóveis */
+    }
+}
+/* --- ESTILOS PARA A PÁGINA DE ÁREA RESTRITA (LOGIN) --- */
+
+/* Corpo da página de login com fundo cinzento */
+body.login-page {
+    background-color: var(--light-bg);
+}
+
+/* Container principal que divide a página em 2 colunas */
+.login-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Coluna do formulário (1.2fr) e coluna da info (1fr) */
+    max-width: 1000px;
+    width: 100%;
+    margin: 2rem auto;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Coluna da direita com a informação azul/vermelha */
+.login-info {
+    background: linear-gradient(135deg, var(--primary-red), #b92e3c);
+    color: var(--white);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.login-info .info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.login-info .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.login-info .info-item i {
+    font-size: 1.2rem;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+.login-info .info-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.login-info .info-item p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+/* Responsividade para a página de login */
+@media (max-width: 992px) {
+    .login-container {
+        grid-template-columns: 1fr; /* Em telas menores, volta a ter 1 coluna */
+        max-width: 500px; /* Limita a largura do formulário */
+    }
+
+    .login-info {
+        display: none; /* Esconde a barra de info em telas menores */
+    }
+}
