@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registo Online - Made in Mozambique</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">MIM</a>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre o Programa</a></li>
+                    <li><a href="selos.html">Tipos de Selos</a></li>
+                    <li><a href="empresas.html">Empresas</a></li>
+                    <li><a href="registo.html" class="active">Registo</a></li>
+                    <li><a href="noticias.html">Notícias</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="contacto.html">Contactos</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="lang-selector">
+                        <a href="#" class="active">PT</a>
+                        <span class="lang-separator">|</span>
+                        <a href="#">EN</a>
+                    </div>
+                    <a href="area-restrita.html" class="btn btn-green btn-header">Área Restrita</a>
+                </div>
+
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Início</a> / <span>Registo Online</span>
+                </div>
+                <h1>Registo Online & Cadastramento</h1>
+                <p>Inicie o seu processo de certificação Made in Mozambique</p>
+            </div>
+        </section>
+
+        <!-- Progress Steps -->
+        <section class="section-light" id="progress-section">
+            <div class="container">
+                <div class="progress-steps">
+                    <div class="step active">
+                        <div class="step-circle">1</div>
+                        <span>Informações Básicas</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">2</div>
+                        <span>Documentação</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">3</div>
+                        <span>Pagamento</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">4</div>
+                        <span>Confirmação</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulário de Registo -->
+        <section class="section" id="registo-form">
+            <div class="container">
+                <div class="registo-container fade-in">
+                    <div class="form-candidatura">
+                        <h3>Formulário de Candidatura</h3>
+                        <p>Preencha todos os campos para iniciar o processo de adesão ao Selo Made in Mozambique.</p>
+                        <form id="registration-form" action="#" method="POST">
+                            <!-- Secção: Dados da Empresa -->
+                            <div class="form-section">
+                                <h4>Dados da Empresa</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="nome-empresa">Nome da Empresa *</label>
+                                        <input type="text" id="nome-empresa" name="nome-empresa" placeholder="Ex: AgroMoz, Lda" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nif">NIF / Número de Registo *</label>
+                                        <input type="text" id="nif" name="nif" placeholder="Ex: 400000000" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email Institucional *</label>
+                                        <input type="email" id="email" name="email" placeholder="empresa@exemplo.co.mz" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="telefone">Telefone *</label>
+                                        <input type="tel" id="telefone" name="telefone" placeholder="+258 XX XXX XXXX" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="provincia">Província *</label>
+                                        <select id="provincia" name="provincia" required>
+                                            <option value="">Selecione a província</option>
+                                            <option value="maputo">Maputo</option>
+                                            <option value="maputo-cidade">Maputo Cidade</option>
+                                            <option value="gaza">Gaza</option>
+                                            <option value="inhambane">Inhambane</option>
+                                            <option value="sofala">Sofala</option>
+                                            <option value="manica">Manica</option>
+                                            <option value="tete">Tete</option>
+                                            <option value="zambeze">Zambézia</option>
+                                            <option value="nampula">Nampula</option>
+                                            <option value="cabo-delgado">Cabo Delgado</option>
+                                            <option value="niassa">Niassa</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cidade">Cidade/Distrito *</label>
+                                        <input type="text" id="cidade" name="cidade" placeholder="Ex: Maputo, Beira, Nampula" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="endereco">Endereço Completo *</label>
+                                    <textarea id="endereco" name="endereco" rows="3" placeholder="Rua, Avenida, Quarteirão, Número" required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Secção: Dados do Representante -->
+                            <div class="form-section">
+                                <h4>Dados do Representante Legal</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="nome-representante">Nome Completo *</label>
+                                        <input type="text" id="nome-representante" name="nome-representante" placeholder="Nome do responsável" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cargo">Cargo/Função *</label>
+                                        <input type="text" id="cargo" name="cargo" placeholder="Ex: Director Geral" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email-representante">Email do Representante *</label>
+                                        <input type="email" id="email-representante" name="email-representante" placeholder="representante@empresa.co.mz" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="telefone-representante">Telefone do Representante *</label>
+                                        <input type="tel" id="telefone-representante" name="telefone-representante" placeholder="+258 XX XXX XXXX" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Secção: Informações do Produto/Serviço -->
+                            <div class="form-section">
+                                <h4>Informações do Produto/Serviço</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="categoria-selo">Categoria de Selo Pretendida *</label>
+                                        <select id="categoria-selo" name="categoria-selo" required>
+                                            <option value="">Selecione o tipo de selo</option>
+                                            <option value="produto-nacional">Produto Nacional (MZN 15,000/ano)</option>
+                                            <option value="qualidade-certificada">Qualidade Certificada (MZN 35,000/ano)</option>
+                                            <option value="exportacao">Exportação (MZN 50,000/ano)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="setor">Sector de Atividade *</label>
+                                        <select id="setor" name="setor" required>
+                                            <option value="">Selecione o sector</option>
+                                            <option value="agricultura">Agricultura e Pecuária</option>
+                                            <option value="industria-alimentar">Indústria Alimentar</option>
+                                            <option value="textil">Têxtil e Vestuário</option>
+                                            <option value="construcao">Construção e Materiais</option>
+                                            <option value="tecnologia">Tecnologia e Inovação</option>
+                                            <option value="servicos">Serviços</option>
+                                            <option value="outro">Outro</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="descricao-produto">Descrição Detalhada do Produto/Serviço *</label>
+                                    <textarea id="descricao-produto" name="descricao-produto" rows="4" placeholder="Descreva detalhadamente os produtos ou serviços que pretende certificar..." required></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="volume-producao">Volume de Produção Mensal</label>
+                                        <input type="text" id="volume-producao" name="volume-producao" placeholder="Ex: 1000 unidades, 500kg">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="mercados-alvo">Mercados Alvo</label>
+                                        <input type="text" id="mercados-alvo" name="mercados-alvo" placeholder="Ex: Nacional, SADC, União Europeia">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Secção: Experiência e Certificações -->
+                            <div class="form-section">
+                                <h4>Experiência e Certificações Existentes</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="anos-operacao">Anos de Operação *</label>
+                                        <select id="anos-operacao" name="anos-operacao" required>
+                                            <option value="">Selecione</option>
+                                            <option value="menos-1">Menos de 1 ano</option>
+                                            <option value="1-2">1-2 anos</option>
+                                            <option value="3-5">3-5 anos</option>
+                                            <option value="5-10">5-10 anos</option>
+                                            <option value="mais-10">Mais de 10 anos</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="funcionarios">Número de Funcionários *</label>
+                                        <select id="funcionarios" name="funcionarios" required>
+                                            <option value="">Selecione</option>
+                                            <option value="1-5">1-5 funcionários</option>
+                                            <option value="6-20">6-20 funcionários</option>
+                                            <option value="21-50">21-50 funcionários</option>
+                                            <option value="51-100">51-100 funcionários</option>
+                                            <option value="mais-100">Mais de 100 funcionários</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="certificacoes-existentes">Certificações Existentes</label>
+                                    <textarea id="certificacoes-existentes" name="certificacoes-existentes" rows="3" placeholder="Liste certificações que a empresa já possui (ISO, HACCP, etc.)"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="premios-reconhecimentos">Prémios e Reconhecimentos</label>
+                                    <textarea id="premios-reconhecimentos" name="premios-reconhecimentos" rows="3" placeholder="Descreva prémios ou reconhecimentos recebidos"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Termos e Condições -->
+                            <div class="form-section">
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="termos" name="termos" required>
+                                        <span class="checkmark"></span>
+                                        Li e aceito os <a href="#" target="_blank">Termos e Condições</a> do programa Made in Mozambique *
+                                    </label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="privacidade" name="privacidade" required>
+                                        <span class="checkmark"></span>
+                                        Concordo com a <a href="#" target="_blank">Política de Privacidade</a> e tratamento de dados pessoais *
+                                    </label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="newsletter" name="newsletter">
+                                        <span class="checkmark"></span>
+                                        Desejo receber atualizações e newsletter sobre o programa
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline">Guardar Rascunho</button>
+                                <button type="submit" class="btn btn-green btn-large">Submeter Candidatura</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Informações Laterais -->
+                    <div class="info-funcionamento">
+                        <h3>Como Funciona</h3>
+                        <ol>
+                            <li><strong>Submissão:</strong> Preencha e submeta o formulário com todos os documentos necessários.</li>
+                            <li><strong>Análise:</strong> Nossa equipa analisará a documentação e agendará uma visita técnica.</li>
+                            <li><strong>Auditoria:</strong> Realizamos auditoria nas instalações para verificar conformidade.</li>
+                            <li><strong>Decisão:</strong> Emitimos parecer final e, se aprovado, o certificado é emitido.</li>
+                        </ol>
+
+                        <div class="info-card">
+                            <h4><i class="fas fa-clock"></i> Prazos Médios</h4>
+                            <ul class="prazo-lista">
+                                <li>Produto Nacional: <span>10-15 dias</span></li>
+                                <li>Qualidade Certificada: <span>20-30 dias</span></li>
+                                <li>Exportação: <span>30-45 dias</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h4><i class="fas fa-file-alt"></i> Documentos Necessários</h4>
+                            <ul class="documento-lista">
+                                <li>Registo comercial</li>
+                                <li>Alvará/Licença de funcionamento</li>
+                                <li>Certificado de conformidade fiscal</li>
+                                <li>Planta das instalações</li>
+                                <li>Manual de qualidade (se aplicável)</li>
+                                <li>Relatórios de testes laboratoriais</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h4><i class="fas fa-phone"></i> Precisa de Ajuda?</h4>
+                            <p>Nossa equipa está disponível para esclarecer dúvidas:</p>
+                            <div class="contact-details">
+                                <p><i class="fas fa-phone"></i> +258 21 123 456</p>
+                                <p><i class="fas fa-envelope"></i> suporte@madeinmozambique.mz</p>
+                                <p><i class="fas fa-clock"></i> Segunda a Sexta: 8h00-17h00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefícios do Registo -->
+        <section class="section section-light" id="beneficios-registo">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Benefícios do Registo Online</h2>
+                </div>
+                <div class="benefits-grid">
+                    <div class="benefit-card fade-in">
+                        <div class="icon icon-green"><i class="fas fa-rocket"></i></div>
+                        <h3>Processo Acelerado</h3>
+                        <p>Registo online agiliza o processo em até 30% comparado ao método tradicional</p>
+                    </div>
+                    <div class="benefit-card fade-in">
+                        <div class="icon icon-blue"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Dados Seguros</h3>
+                        <p>Sistema com encriptação SSL e conformidade com padrões internacionais de segurança</p>
+                    </div>
+                    <div class="benefit-card fade-in">
+                        <div class="icon icon-red"><i class="fas fa-chart-line"></i></div>
+                        <h3>Acompanhamento em Tempo Real</h3>
+                        <p>Receba atualizações por email e acompanhe o status da sua candidatura</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="logo-footer">Made in Mozambique</h3>
+                    <p>Promovendo a excelência dos produtos nacionais e fortalecendo a economia moçambicana.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Programa</h3>
+                    <ul class="footer-links">
+                        <li><a href="sobre.html">Sobre o Programa</a></li>
+                        <li><a href="selos.html">Tipos de Selos</a></li>
+                        <li><a href="index.html#vantagens">Vantagens</a></li>
+                        <li><a href="#">Critérios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul class="footer-links">
+                        <li><a href="registo.html">Registo Online</a></li>
+                        <li><a href="noticias.html">Notícias</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="#">Downloads</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Maputo, Moçambique</p>
+                        <p><i class="fas fa-phone"></i> +258 21 123 456</p>
+                        <p><i class="fas fa-envelope"></i> info@madeinmozambique.mz</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Made in Mozambique. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

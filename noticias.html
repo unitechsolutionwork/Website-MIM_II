@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notícias - Made in Mozambique</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">MIM</a>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre o Programa</a></li>
+                    <li><a href="selos.html">Tipos de Selos</a></li>
+                    <li><a href="empresas.html">Empresas</a></li>
+                    <li><a href="registo.html">Registo</a></li>
+                    <li><a href="noticias.html" class="active">Notícias</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="contacto.html">Contactos</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="lang-selector">
+                        <a href="#" class="active">PT</a>
+                        <span class="lang-separator">|</span>
+                        <a href="#">EN</a>
+                    </div>
+                    <a href="area-restrita.html" class="btn btn-green btn-header">Área Restrita</a>
+                </div>
+
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Início</a> / <span>Notícias</span>
+                </div>
+                <h1>Notícias e Atualizações</h1>
+                <p>Acompanhe as últimas novidades do programa Made in Mozambique</p>
+            </div>
+        </section>
+
+        <!-- Notícia em Destaque -->
+        <section class="section-light" id="destaque">
+            <div class="container">
+                <div class="featured-news fade-in">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=2070&auto=format&fit=crop" alt="Conferência Made in Mozambique 2025">
+                        <div class="featured-badge">Em Destaque</div>
+                    </div>
+                    <div class="featured-content">
+                        <div class="news-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 25 Agosto, 2025</span>
+                            <span><i class="fas fa-tag"></i> Eventos</span>
+                            <span><i class="fas fa-user"></i> Redação MIM</span>
+                        </div>
+                        <h2>Conferência Anual Made in Mozambique 2025 Bate Recordes</h2>
+                        <p class="featured-excerpt">A maior conferência de negócios do país reuniu mais de 500 empresários e investidores para discutir o futuro da indústria nacional. O evento, que decorreu no Centro de Convenções de Maputo, apresentou as últimas inovações e oportunidades de crescimento para empresas moçambicanas.</p>
+                        <div class="featured-stats">
+                            <div class="stat">
+                                <strong>500+</strong>
+                                <span>Participantes</span>
+                            </div>
+                            <div class="stat">
+                                <strong>50+</strong>
+                                <span>Empresas Expositoras</span>
+                            </div>
+                            <div class="stat">
+                                <strong>15</strong>
+                                <span>Palestras</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-red">Ler Artigo Completo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros de Notícias -->
+        <section class="section" id="filtros-noticias">
+            <div class="container">
+                <div class="news-filters">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-category="todas">Todas</button>
+                        <button class="filter-tab" data-category="eventos">Eventos</button>
+                        <button class="filter-tab" data-category="certificacoes">Certificações</button>
+                        <button class="filter-tab" data-category="negocios">Negócios</button>
+                        <button class="filter-tab" data-category="parcerias">Parcerias</button>
+                    </div>
+                    <div class="search-news">
+                        <input type="text" placeholder="Pesquisar notícias...">
+                        <button type="button"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista de Notícias -->
+        <section class="section section-light" id="lista-noticias">
+            <div class="container">
+                <div class="noticias-grid">
+                    <article class="noticia-card fade-in" data-category="negocios">
+                        <img src="https://i.imgur.com/5W6Rvon.jpeg" alt="Contentores no porto">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 22 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Negócios</span>
+                            </div>
+                            <h3>Exportações de Produtos Certificados Crescem 25%</h3>
+                            <p>Produtos com selo Made in Mozambique registram aumento significativo nas exportações durante o primeiro semestre, alcançando novos mercados na região da SADC.</p>
+                            <div class="noticia-actions">
+                                <a href="#" class="read-more">Ler mais</a>
+                                <div class="social-share">
+                                    <button title="Partilhar no Facebook"><i class="fab fa-facebook-f"></i></button>
+                                    <button title="Partilhar no Twitter"><i class="fab fa-twitter"></i></button>
+                                    <button title="Partilhar no LinkedIn"><i class="fab fa-linkedin-in"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-card fade-in" data-category="certificacoes">
+                        <img src="https://i.imgur.com/me5pft0.jpeg" alt="Cientista em laboratório">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 20 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Certificações</span>
+                            </div>
+                            <h3>Novo Centro de Certificação em Nampula</h3>
+                            <p>Inauguração do novo centro de certificação vai facilitar o processo para empresas da região norte do país, reduzindo tempos de espera.</p>
+                            <div class="noticia-actions">
+                                <a href="#" class="read-more">Ler mais</a>
+                                <div class="social-share">
+                                    <button title="Partilhar no Facebook"><i class="fab fa-facebook-f"></i></button>
+                                    <button title="Partilhar no Twitter"><i class="fab fa-twitter"></i></button>
+                                    <button title="Partilhar no LinkedIn"><i class="fab fa-linkedin-in"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-card fade-in" data-category="parcerias">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1769&auto=format&fit=crop" alt="Acordo de parceria">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 18 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Parcerias</span>
+                            </div>
+                            <h3>Parceria com União Europeia Fortalece Exportações</h3>
+                            <p>Novo acordo facilita acesso de produtos certificados aos mercados europeus, com procedimentos simplificados e apoio técnico.</p>
+                            <div class="noticia-actions">
+                                <a href="#" class="read-more">Ler mais</a>
+                                <div class="social-share">
+                                    <button title="Partilhar no Facebook"><i class="fab fa-facebook-f"></i></button>
+                                    <button title="Partilhar no Twitter"><i class="fab fa-twitter"></i></button>
+                                    <button title="Partilhar no LinkedIn"><i class="fab fa-linkedin-in"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-card fade-in" data-category="eventos">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop" alt="Workshop empresarial">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 15 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Eventos</span>
+                            </div>
+                            <h3>Workshop de Qualidade Capacita 100 Empresas</h3>
+                            <p>Programa de capacitação em sistemas de gestão da qualidade prepara empresas para obter certificações internacionais.</p>
+                            <div class="noticia-actions">
+                                <a href="#" class="read-more">Ler mais</a>
+                                <div class="social-share">
+                                    <button title="Partilhar no Facebook"><i class="fab fa-facebook-f"></i></button>
+                                    <button title="Partilhar no Twitter"><i class="fab fa-twitter"></i></button>
+                                    <button title="Partilhar no LinkedIn"><i class="fab fa-linkedin-in"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-card fade-in" data-category="negocios">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2070&auto=format&fit=crop" alt="Fábrica moderna">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 12 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Negócios</span>
+                            </div>
+                            <h3>Investimento Estrangeiro em Empresas Certificadas Duplica</h3>
+                            <p>Empresas com selo Made in Mozambique atraem mais investimento internacional, registrando crescimento de 100% no último ano.</p>
+                            <div class="noticia-actions">
+                                <a href="#" class="read-more">Ler mais</a>
+                                <div class="social-share">
+                                    <button title="Partilhar no Facebook"><i class="fab fa-facebook-f"></i></button>
+                                    <button title="Partilhar no Twitter"><i class="fab fa-twitter"></i></button>
+                                    <button title="Partilhar no LinkedIn"><i class="fab fa-linkedin-in"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-card fade-in" data-category="certificacoes">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop" alt="Certificado digital">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 10 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Certificações</span>
+                            </div>
+                            <h3>Certificação Digital Reduz Tempo de Processo em 40%</h3>
+                            <p>Nova plataforma digital agiliza o processo de certificação, permitindo acompanhamento em tempo real e maior eficiência.</p>
+                            <div class="noticia-actions">
+                                <a href="#" class="read-more">Ler mais</a>
+                                <div class="social-share">
+                                    <button title="Partilhar no Facebook"><i class="fab fa-facebook-f"></i></button>
+                                    <button title="Partilhar no Twitter"><i class="fab fa-twitter"></i></button>
+                                    <button title="Partilhar no LinkedIn"><i class="fab fa-linkedin-in"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-section">
+                    <button class="btn btn-outline btn-large" id="load-more">
+                        Carregar Mais Notícias
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="section" id="newsletter">
+            <div class="container">
+                <div class="newsletter-box fade-in">
+                    <h2>Mantenha-se Informado</h2>
+                    <p>Receba as últimas notícias e atualizações diretamente no seu email</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Digite o seu email" required>
+                        <button type="submit" class="btn btn-red">Subscrever</button>
+                    </form>
+                    <small>Enviamos atualizações semanais. Pode cancelar a subscrição a qualquer momento.</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arquivo de Notícias -->
+        <section class="section section-light" id="arquivo">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Arquivo de Notícias</h2>
+                </div>
+                <div class="archive-grid">
+                    <div class="archive-card fade-in">
+                        <h3>Agosto 2025</h3>
+                        <p>15 artigos publicados</p>
+                        <a href="#" class="archive-link">Ver arquivo</a>
+                    </div>
+                    <div class="archive-card fade-in">
+                        <h3>Julho 2025</h3>
+                        <p>12 artigos publicados</p>
+                        <a href="#" class="archive-link">Ver arquivo</a>
+                    </div>
+                    <div class="archive-card fade-in">
+                        <h3>Junho 2025</h3>
+                        <p>18 artigos publicados</p>
+                        <a href="#" class="archive-link">Ver arquivo</a>
+                    </div>
+                    <div class="archive-card fade-in">
+                        <h3>Maio 2025</h3>
+                        <p>14 artigos publicados</p>
+                        <a href="#" class="archive-link">Ver arquivo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="logo-footer">Made in Mozambique</h3>
+                    <p>Promovendo a excelência dos produtos nacionais e fortalecendo a economia moçambicana.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Programa</h3>
+                    <ul class="footer-links">
+                        <li><a href="sobre.html">Sobre o Programa</a></li>
+                        <li><a href="selos.html">Tipos de Selos</a></li>
+                        <li><a href="index.html#vantagens">Vantagens</a></li>
+                        <li><a href="#">Critérios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul class="footer-links">
+                        <li><a href="registo.html">Registo Online</a></li>
+                        <li><a href="noticias.html">Notícias</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="#">Downloads</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Maputo, Moçambique</p>
+                        <p><i class="fas fa-phone"></i> +258 21 123 456</p>
+                        <p><i class="fas fa-envelope"></i> info@madeinmozambique.mz</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Made in Mozambique. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

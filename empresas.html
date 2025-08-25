@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empresas Certificadas - Made in Mozambique</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">MIM</a>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre o Programa</a></li>
+                    <li><a href="selos.html">Tipos de Selos</a></li>
+                    <li><a href="empresas.html" class="active">Empresas</a></li>
+                    <li><a href="registo.html">Registo</a></li>
+                    <li><a href="noticias.html">Notícias</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="contacto.html">Contactos</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="lang-selector">
+                        <a href="#" class="active">PT</a>
+                        <span class="lang-separator">|</span>
+                        <a href="#">EN</a>
+                    </div>
+                    <a href="area-restrita.html" class="btn btn-green btn-header">Área Restrita</a>
+                </div>
+
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Início</a> / <span>Empresas Certificadas</span>
+                </div>
+                <h1>Empresas Certificadas</h1>
+                <p>Descubra as empresas que fazem parte do programa Made in Mozambique</p>
+            </div>
+        </section>
+
+        <!-- Filtros e Pesquisa -->
+        <section class="section-light" id="filtros">
+            <div class="container">
+                <div class="search-filter-bar">
+                    <div class="search-box">
+                        <input type="text" id="empresa-search" placeholder="Pesquisar empresas...">
+                        <button type="button" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="provincia-filter">
+                            <option value="">Todas as Províncias</option>
+                            <option value="maputo">Maputo</option>
+                            <option value="maputo-cidade">Maputo Cidade</option>
+                            <option value="gaza">Gaza</option>
+                            <option value="inhambane">Inhambane</option>
+                            <option value="sofala">Sofala</option>
+                            <option value="manica">Manica</option>
+                            <option value="tete">Tete</option>
+                            <option value="zambezia">Zambézia</option>
+                            <option value="nampula">Nampula</option>
+                            <option value="cabo-delgado">Cabo Delgado</option>
+                            <option value="niassa">Niassa</option>
+                        </select>
+                        <select id="setor-filter">
+                            <option value="">Todos os Sectores</option>
+                            <option value="agricultura">Agricultura</option>
+                            <option value="industria-alimentar">Indústria Alimentar</option>
+                            <option value="textil">Têxtil</option>
+                            <option value="construcao">Construção</option>
+                            <option value="tecnologia">Tecnologia</option>
+                            <option value="servicos">Serviços</option>
+                        </select>
+                        <select id="selo-filter">
+                            <option value="">Todos os Selos</option>
+                            <option value="nacional">Produto Nacional</option>
+                            <option value="qualidade">Qualidade Certificada</option>
+                            <option value="exportacao">Exportação</option>
+                        </select>
+                    </div>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+                <div class="results-info">
+                    <span class="results-count">Mostrando <strong>24</strong> de <strong>156</strong> empresas</span>
+                    <div class="sort-controls">
+                        <label for="sort-select">Ordenar por:</label>
+                        <select id="sort-select">
+                            <option value="nome">Nome A-Z</option>
+                            <option value="data">Mais Recentes</option>
+                            <option value="provincia">Província</option>
+                            <option value="setor">Sector</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista de Empresas -->
+        <section class="section" id="empresas-lista">
+            <div class="container">
+                <div class="empresas-grid" id="empresas-container">
+                    <div class="company-card fade-in" data-provincia="nampula" data-setor="agricultura" data-selo="qualidade">
+                        <img src="https://www.funtastyc.pt/blogue/wp-content/uploads/2020/06/anacardos-810x456.jpg" alt="AgroMoz Exportações">
+                        <div class="content">
+                            <div class="header">
+                                <h3>AgroMoz Exportações</h3>
+                                <span class="tag green">Qualidade Certificada</span>
+                            </div>
+                            <p class="sector"><i class="fas fa-industry"></i> Agricultura e Pecuária</p>
+                            <p class="description">Especializada na produção e exportação de caju e outros produtos agrícolas de alta qualidade com certificação internacional.</p>
+                            <div class="company-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Funcionários:</span>
+                                    <span class="stat-value">150+</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Fundada:</span>
+                                    <span class="stat-value">2018</span>
+                                </div>
+                            </div>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Nampula, Moçambique</p>
+                            <div class="company-actions">
+                                <a href="#" class="btn btn-outline btn-sm">Ver Detalhes</a>
+                                <a href="#" class="btn btn-green btn-sm">Contactar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="company-card fade-in" data-provincia="maputo" data-setor="textil" data-selo="exportacao">
+                        <img src="https://www.universal-robots.com/media/1833364/102.jpg?width=1000" alt="Têxtil Maputo">
+                        <div class="content">
+                            <div class="header">
+                                <h3>Têxtil Maputo</h3>
+                                <span class="tag blue">Exportação</span>
+                            </div>
+                            <p class="sector"><i class="fas fa-industry"></i> Têxtil e Vestuário</p>
+                            <p class="description">Líder na produção de têxteis e vestuário com padrões internacionais de qualidade para mercados globais.</p>
+                            <div class="company-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Funcionários:</span>
+                                    <span class="stat-value">300+</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Fundada:</span>
+                                    <span class="stat-value">2015</span>
+                                </div>
+                            </div>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Maputo, Moçambique</p>
+                            <div class="company-actions">
+                                <a href="#" class="btn btn-outline btn-sm">Ver Detalhes</a>
+                                <a href="#" class="btn btn-green btn-sm">Contactar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="company-card fade-in" data-provincia="sofala" data-setor="industria-alimentar" data-selo="exportacao">
+                        <img src="https://cdn.ready-market.com.tw/aa42f2c9/Templates/pic/ANKO-solutions-food-factory.jpg?v=7bbf1ad1" alt="AlimentosMoz">
+                        <div class="content">
+                            <div class="header">
+                                <h3>AlimentosMoz</h3>
+                                <span class="tag blue">Exportação</span>
+                            </div>
+                            <p class="sector"><i class="fas fa-industry"></i> Indústria Alimentar</p>
+                            <p class="description">Processamento de alimentos com certificação internacional para mercados globais, especializada em conservas.</p>
+                            <div class="company-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Funcionários:</span>
+                                    <span class="stat-value">200+</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Fundada:</span>
+                                    <span class="stat-value">2016</span>
+                                </div>
+                            </div>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Beira, Sofala</p>
+                            <div class="company-actions">
+                                <a href="#" class="btn btn-outline btn-sm">Ver Detalhes</a>
+                                <a href="#" class="btn btn-green btn-sm">Contactar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="company-card fade-in" data-provincia="maputo" data-setor="construcao" data-selo="nacional">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop" alt="ConstruMoz">
+                        <div class="content">
+                            <div class="header">
+                                <h3>ConstruMoz</h3>
+                                <span class="tag red">Produto Nacional</span>
+                            </div>
+                            <p class="sector"><i class="fas fa-industry"></i> Construção e Materiais</p>
+                            <p class="description">Produção de materiais de construção sustentáveis com foco no mercado nacional e desenvolvimento local.</p>
+                            <div class="company-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Funcionários:</span>
+                                    <span class="stat-value">80+</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Fundada:</span>
+                                    <span class="stat-value">2020</span>
+                                </div>
+                            </div>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Matola, Maputo</p>
+                            <div class="company-actions">
+                                <a href="#" class="btn btn-outline btn-sm">Ver Detalhes</a>
+                                <a href="#" class="btn btn-green btn-sm">Contactar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="company-card fade-in" data-provincia="maputo-cidade" data-setor="tecnologia" data-selo="qualidade">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop" alt="TechMoz Solutions">
+                        <div class="content">
+                            <div class="header">
+                                <h3>TechMoz Solutions</h3>
+                                <span class="tag green">Qualidade Certificada</span>
+                            </div>
+                            <p class="sector"><i class="fas fa-industry"></i> Tecnologia e Inovação</p>
+                            <p class="description">Desenvolvimento de soluções tecnológicas inovadoras para empresas moçambicanas e mercado regional.</p>
+                            <div class="company-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Funcionários:</span>
+                                    <span class="stat-value">50+</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Fundada:</span>
+                                    <span class="stat-value">2019</span>
+                                </div>
+                            </div>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Maputo Cidade</p>
+                            <div class="company-actions">
+                                <a href="#" class="btn btn-outline btn-sm">Ver Detalhes</a>
+                                <a href="#" class="btn btn-green btn-sm">Contactar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="company-card fade-in" data-provincia="inhambane" data-setor="servicos" data-selo="nacional">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=2126&auto=format&fit=crop" alt="ServiTur Inhambane">
+                        <div class="content">
+                            <div class="header">
+                                <h3>ServiTur Inhambane</h3>
+                                <span class="tag red">Produto Nacional</span>
+                            </div>
+                            <p class="sector"><i class="fas fa-industry"></i> Turismo e Hotelaria</p>
+                            <p class="description">Operadora turística especializada em experiências autênticas na costa de Inhambane com padrões de excelência.</p>
+                            <div class="company-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Funcionários:</span>
+                                    <span class="stat-value">35+</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Fundada:</span>
+                                    <span class="stat-value">2017</span>
+                                </div>
+                            </div>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Inhambane</p>
+                            <div class="company-actions">
+                                <a href="#" class="btn btn-outline btn-sm">Ver Detalhes</a>
+                                <a href="#" class="btn btn-green btn-sm">Contactar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paginação -->
+                <div class="pagination-wrapper">
+                    <div class="pagination">
+                        <button class="page-btn disabled"><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <span class="page-dots">...</span>
+                        <button class="page-btn">7</button>
+                        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="pagination-info">
+                        Página 1 de 7
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="section section-light" id="estatisticas">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Empresas por Região e Sector</h2>
+                </div>
+                <div class="stats-dashboard">
+                    <div class="stats-card fade-in">
+                        <h3>Por Província</h3>
+                        <div class="stat-bar-chart">
+                            <div class="stat-bar">
+                                <span class="bar-label">Maputo</span>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 100%"></div>
+                                    <span class="bar-value">45</span>
+                                </div>
+                            </div>
+                            <div class="stat-bar">
+                                <span class="bar-label">Sofala</span>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 60%"></div>
+                                    <span class="bar-value">27</span>
+                                </div>
+                            </div>
+                            <div class="stat-bar">
+                                <span class="bar-label">Nampula</span>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 55%"></div>
+                                    <span class="bar-value">25</span>
+                                </div>
+                            </div>
+                            <div class="stat-bar">
+                                <span class="bar-label">Outras</span>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 40%"></div>
+                                    <span class="bar-value">18</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stats-card fade-in">
+                        <h3>Por Sector</h3>
+                        <div class="stat-pie-chart">
+                            <div class="pie-item">
+                                <span class="pie-color" style="background-color: #16A34A;"></span>
+                                <span class="pie-label">Agricultura (28%)</span>
+                            </div>
+                            <div class="pie-item">
+                                <span class="pie-color" style="background-color: #D93848;"></span>
+                                <span class="pie-label">Ind. Alimentar (22%)</span>
+                            </div>
+                            <div class="pie-item">
+                                <span class="pie-color" style="background-color: #1D4ED8;"></span>
+                                <span class="pie-label">Têxtil (18%)</span>
+                            </div>
+                            <div class="pie-item">
+                                <span class="pie-color" style="background-color: #F59E0B;"></span>
+                                <span class="pie-label">Construção (15%)</span>
+                            </div>
+                            <div class="pie-item">
+                                <span class="pie-color" style="background-color: #8B5CF6;"></span>
+                                <span class="pie-label">Outros (17%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section" id="cta">
+            <div class="container fade-in">
+                <div class="cta-simple">
+                    <h2>A Sua Empresa Também Pode Estar Aqui</h2>
+                    <p>Junte-se às empresas certificadas e ganhe visibilidade no mercado nacional e internacional</p>
+                    <div class="cta-buttons">
+                        <a href="registo.html" class="btn btn-red btn-large">Certificar Empresa</a>
+                        <a href="selos.html" class="btn btn-outline btn-large">Ver Tipos de Selos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="logo-footer">Made in Mozambique</h3>
+                    <p>Promovendo a excelência dos produtos nacionais e fortalecendo a economia moçambicana.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Programa</h3>
+                    <ul class="footer-links">
+                        <li><a href="sobre.html">Sobre o Programa</a></li>
+                        <li><a href="selos.html">Tipos de Selos</a></li>
+                        <li><a href="index.html#vantagens">Vantagens</a></li>
+                        <li><a href="#">Critérios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul class="footer-links">
+                        <li><a href="registo.html">Registo Online</a></li>
+                        <li><a href="noticias.html">Notícias</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="#">Downloads</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Maputo, Moçambique</p>
+                        <p><i class="fas fa-phone"></i> +258 21 123 456</p>
+                        <p><i class="fas fa-envelope"></i> info@madeinmozambique.mz</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Made in Mozambique. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
